@@ -31,3 +31,7 @@ def test_summary_counts():
 
 def test_clean_code_no_findings():
     assert scan_text("int add(int a, int b) { return a + b; }") == []
+
+def test_empty_source_is_clean():
+    assert scan_text("") == []
+    assert summarise([])["total"] == 0
